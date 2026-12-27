@@ -16,7 +16,7 @@ test('The book serves its own HTML, CSS, fonts, scripts and illustrations', asyn
   };
   const html = await (await get('')).text();
   assert.match(html,/Open coupon book/);
-  assert.match(html,/art\.js[\s\S]+book\.js/);
+  assert.match(html,/art\.js[\s\S]+scratch\.js[\s\S]+book\.js/);
   const css = await (await get('book.css')).text();
   const assets = new Set([...html.matchAll(/(?:href|src)="([^"]+)"/g),
     ...css.matchAll(/url\(([^)]+)\)/g)].map(m => m[1]));

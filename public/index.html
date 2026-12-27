@@ -10,6 +10,7 @@
 <link rel="preload" as="font" type="font/ttf" href="Poppins_700Bold.ttf" crossorigin>
 <link rel="stylesheet" href="book.css">
 <script defer src="art.js"></script>
+<script defer src="scratch.js"></script>
 <script defer src="book.js"></script>
 </head>
 <body>
@@ -26,7 +27,10 @@
     </g>
    </svg>
   </div>
-  <div id="friends" aria-hidden="true"></div>
+  <div id="friends" aria-hidden="true">
+   <img class="bounce" src="sketch-tree.webp" width="698" height="1024" alt="">
+   <img class="bounce other" src="sketch-present.webp" width="698" height="1024" alt="">
+  </div>
   <div class="foot">
    <button id="open" class="solid"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 7C10 4 6 4 2 4v16q6-1 12 2 5-3 12-2V4q-7 0-12 3v15M6 9l4 1m-4 4 4 1m8-5 4-1m-4 6 4-1"/></svg>Open coupon book</button>
    <div class="sign">Love, Curt x</div>
@@ -42,7 +46,8 @@
    <p id="balance"></p>
   </header>
   <div id="stack"></div>
-  <div class="bottom"><svg viewBox="0 0 66 18" aria-hidden="true"><path d="M3 10q6-9 13-1t13-1q6-8 14 0t15 0"/></svg><span>Just for you</span><svg viewBox="0 0 66 18" aria-hidden="true"><path d="M3 10q6-9 13-1t13-1q6-8 14 0t15 0"/></svg></div>
+  <div class="progress"><span id="discovered"></span><button id="rewrap" hidden>Wrap again</button></div>
+  <div role="status" id="announce" class="sr"></div>
   <p id="warning" hidden>This browser can only remember changes until you refresh.</p>
  </section>
 </main>

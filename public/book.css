@@ -20,8 +20,8 @@ h1,h2{font:700 1rem/.99 Pop,sans-serif;letter-spacing:-.042em;word-spacing:.055e
 .greeting{display:flex;flex-direction:column;align-items:center;padding-top:3.8cqw;position:relative}
 h1{font-size:clamp(min(2.8rem,15.5cqw),min(15.5cqw,8.3svh),4.45rem)}
 .molly{width:min(66cqw,34svh);transform:rotate(-6deg);color:var(--red);margin:2.4cqw auto 0}
-#friends{width:min(89cqw,46svh);margin:0 auto;position:relative}
-#friends>svg{width:100%}
+#friends{width:min(89cqw,46svh);margin:0 auto;position:relative;display:flex}
+#friends img{display:block;width:50%;height:auto}
 .foot{width:100%;display:grid;justify-items:center;gap:max(14px,2.35svh)}
 .solid{background:var(--ink);color:var(--paper);width:100%;min-height:58px;display:flex;justify-content:center;align-items:center;gap:12px;border-radius:20px;font-size:1.1rem;padding:15px;letter-spacing:-.016em;transition:transform .16s,background .16s;box-shadow:0 4px 0 #082b2e}
 .solid svg{width:25px;stroke-width:1.9}
@@ -130,3 +130,29 @@ button:active,.solid:active,.coupon:active{transform:scale(.97)}
  .enter .coupon{animation:up .38s calc(.09s * var(--i)) cubic-bezier(.14,.75,.25,1) both}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Scratchable Christmas wrap */
+.progress{display:flex;align-items:center;justify-content:center;gap:18px;min-height:44px}
+.progress span{font:700 1.65rem Hand,cursive;transform:rotate(-2deg)}
+.progress button{font-size:.9rem;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.surprise{position:absolute;inset:0;background:var(--tint);border-radius:inherit;display:flex;align-items:center;justify-content:space-between;z-index:2;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gift{display:block;width:23%;margin-left:2.8%;pointer-events:none}
+.gift svg{width:100%;height:auto}
+.foil{position:absolute;right:3%;width:69%;height:77%;top:11.5%;border-radius:13px;touch-action:none;cursor:crosshair;box-shadow:inset 0 1px 1px #fff6c4,0 1.5px 0 #82511a66;user-select:none;-webkit-user-select:none}
+.foil.fallback{display:grid;place-items:center;background:#ffdc82;font:700 1.6rem Hand}
+.coupon.covered,.coupon.covered:active,.coupon.covered:hover{transform:none}
+.coupon.covered .copy,.coupon.covered .stub,.coupon.covered .pic{visibility:hidden}
+.coupon.started .copy,.coupon.started .stub{visibility:visible}
+.started .surprise{background:linear-gradient(90deg,var(--tint) 0 28%,transparent 28%)}
+.started .stub{align-self:center;height:72%}
+.started .copy{padding-left:3.2cqw}
+.coupon.covered:before,.coupon.covered:after{z-index:3}
+.unwrapped{pointer-events:none;opacity:0}
+.fleck{position:absolute;z-index:6;width:6px;height:9px;border-radius:3px;pointer-events:none}
+@keyframes vanish{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.92)}}
+@keyframes popGift{from{transform:scale(.74) rotate(5deg)}to{transform:scale(1) rotate(-6deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .unwrapped{animation:vanish .31s ease-out}
+ .coupon:has(.unwrapped)>.pic{animation:popGift .4s ease-out}
+}
+@media(max-height:700px){.progress{min-height:34px}.progress span{font-size:1.45rem}#collection{gap:10px}}

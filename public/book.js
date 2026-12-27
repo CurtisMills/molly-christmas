@@ -22,12 +22,15 @@ vouchers.forEach((v,i)=>{
  el.style.setProperty('--tint',v.tint);
  el.style.setProperty('--i',i);
  el.innerHTML=`<span class="pic">${art[i]}</span><span class="copy"><strong>${v.name}</strong><span>${v.caption}</span></span><span class="stub"></span>`;
- el.onclick=()=>{active=i;render();modal.showModal();modal.scrollTop=0};
+ el.onclick=e=>{if(surprises.handleClick(i,e))return;active=i;render();modal.showModal();modal.scrollTop=0};
  $('#stack').append(el);
 });
+load();
+const surprises=setupSurprises({book,vouchers,counts,warning,reduced});
 function update(){
  const n=counts.reduce((a,b)=>a+b,0);
- $('#balance').textContent=n===8?'Eight dates. You pick when.':n===0?'All eight used. Time for another book?':n===1?'One last coupon to use together.':n+' of 8 left to use together.';
+ const balance=n===8?'Eight dates. You pick when.':n===0?'All eight used. Time for another book?':n===1?'One last coupon to use together.':n+' of 8 left to use together.';
+ surprises.update(balance);
  counts.forEach((c,i)=>{
   const el=$('#stack').children[i];
   el.classList.toggle('used',!c);
@@ -62,9 +65,9 @@ $('#letter').onclick=()=>{
  active=-1;
  $('#detail').innerHTML=`<div class="note">${drawing("0 0 68 48",tinyHeart(34,23,1.35)+'<path d="m4 14 5 3M3 29l7-2m48-10 6-5m-6 16 6 2"/>')}
  <h2 id="heading">Dear Molly,</h2>
- <p>I still can’t decide which I’m looking forward to more, waking up somewhere new with you or hearing you explain how you meant to pot that one.</p>
- <p>So here’s a bit of both, and a couple of other things I think you’ll like. Pick one whenever you fancy it. No expiry date.</p>
- <p>Merry Christmas, lovely.</p><div class="sign">Love, Curt x</div></div>`;
+ <p>What to get for someone when they deserve the world but you’re operating on a shoestring budget this year (I am sorry that I wasn’t able to spoil you more).</p>
+ <p>Looking forward to spending the next year with you, doing lots of cool things and having lots of amazing sex.</p>
+ <p>Merry Christmas, beautiful.</p><div class="sign">Love, Curt x</div></div>`;
  modal.showModal();modal.scrollTop=0;
 };
 $('#close').onclick=()=>modal.close();
@@ -100,4 +103,4 @@ $('#open').onclick=()=>turn(true);
 $('#back').onclick=()=>turn(false);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&!book.hidden&&!turning)turn(false)});
 window.addEventListener('storage',e=>{if(e.key===key||!e.key){load();update();if(modal.open&&active>=0)render()}});
-load();update();
+update();
