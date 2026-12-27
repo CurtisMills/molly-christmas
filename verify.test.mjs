@@ -29,3 +29,43 @@ test('The book serves its own HTML, CSS, fonts, scripts and illustrations', asyn
     assert.equal((await fetch(base+file)).status,404);
   }
 });
+
+import progress from './public/progress.js';
+import funding from './public/funding.js';
+import {readFile} from 'node:fs/promises';
+
+const vouchers=[{qty:1},{qty:1},{qty:3},{kind:'art-gift'}];
+test('Only three balances migrate. Used pool games cannot expose the gift',()=>{
+  const store=new Map([
+    ['christmas-for-molly-26-v1','[1,0,2,0]'],
+    ['molly-gift-reveals-v1','[true,true,true,true]']
+  ]);
+  globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  try {
+    const warnings={hidden:true};
+    const counts=progress.counts(vouchers,warnings);
+    assert.deepEqual(counts,[1,0,2]);
+    assert.deepEqual(progress.flags(vouchers,counts,warnings),[true,true,true,false]);
+    assert.equal(progress.summary(vouchers,counts),'3 of 5 coupons left');
+    progress.put(progress.flagsKey,[true,true,true,true],warnings);
+    assert.equal(progress.flags(vouchers,counts,warnings)[3],true);
+    progress.put(progress.flagsKey,[false,false,false,false],warnings);
+    assert.deepEqual(progress.flags(vouchers,counts,warnings),[false,false,false,false]);
+    assert.deepEqual(progress.counts(vouchers,warnings),counts);
+    assert.match(progress.summary(vouchers,[0,0,0]),/Your gift is still here/);
+    assert.ok(warnings.hidden);
+    store.clear();
+    assert.deepEqual(progress.counts(vouchers,warnings),[1,1,3]);
+    assert.deepEqual(progress.flags(vouchers,[1,1,3],warnings),[false,false,false,false]);
+  }finally{delete globalThis.localStorage}
+});
+test('Both logos load and the amount appears on the card',async()=>{
+  const svg=funding.fundingCard();
+  for(const file of ['molly-wild.svg','funky-dragon-labs.svg']){
+    assert.ok(svg.includes(file));
+    assert.match(await readFile('public/'+file,'utf8'),/<svg/);
+  }
+  assert.ok(funding.artAmount.startsWith('£'));
+  assert.ok(svg.split(funding.artAmount).length>=4);
+  assert.doesNotMatch(svg,/redeem|payment|pool game/i);
+});

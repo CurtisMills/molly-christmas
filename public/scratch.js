@@ -1,25 +1,16 @@
 // The foil is cosmetic. It never reads or writes a redemption action.
-function setupSurprises({book,vouchers,counts,warning,reduced}){
+function setupSurprises({book,vouchers,counts,warning,reduced,onWrap}){
   const revealFraction=0.70;
   const assist=[];
-  const storageKey='molly-gift-reveals-v1';
+  const storageKey=progress.flagsKey;
   const tickets=[...book.querySelectorAll('.coupon')];
   const title=book.querySelector('h2').firstChild;
   const status=book.querySelector('#announce');
   const reset=book.querySelector('#rewrap');
   const colors=['#58b7c8','#fb695c','#f89f49','#68bf95'];
   let balance='',seen=read();
-  function read(){
-    try{
-      const a=JSON.parse(localStorage.getItem(storageKey));
-      if(Array.isArray(a)&&a.length===tickets.length&&a.every(b=>typeof b==='boolean'))return a;
-    }catch{warning.hidden=false}
-    // On first upgrade, a coupon that has already been used is familiar.
-    return vouchers.map((v,i)=>counts[i]<v.qty);
-  }
-  function save(){
-    try{localStorage.setItem(storageKey,JSON.stringify(seen))}catch{warning.hidden=false}
-  }
+  function read(){return progress.flags(vouchers,counts,warning)}
+  function save(){progress.put(storageKey,seen,warning)}
   function update(text=balance){
     balance=text;
     const n=seen.filter(Boolean).length;
@@ -178,6 +169,7 @@ function setupSurprises({book,vouchers,counts,warning,reduced}){
     return true;
   }
   reset.onclick=()=>{
+    onWrap();
     seen=seen.map(()=>false);
     save();
     tickets.forEach((_,i)=>cover(i));
@@ -191,7 +183,7 @@ function setupSurprises({book,vouchers,counts,warning,reduced}){
     other.forEach((value,i)=>{
       if(value===seen[i])return;
       if(value)reveal(i,false);
-      else{seen[i]=false;cover(i)}
+      else{if(vouchers[i].kind==='art-gift')onWrap();seen[i]=false;cover(i)}
     });
     update();
   });

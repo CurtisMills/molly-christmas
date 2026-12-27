@@ -34,12 +34,17 @@ const art=[
  <g fill="${paper}" stroke="none"><circle cx="33" cy="66" r="4"/><circle cx="80" cy="66" r="4"/></g>
  <path d="M3 52h7M7 43h3"/>`),
  drawing('0 0 108 92',`
- <path d="m7 70 85-64 5 6-86 62Z" fill="#f3b965"/>
- <path d="M22 60l5 5M16 27l9 9M35 20l-2-9M12 43l9 1"/>
- <g class="ball"><circle cx="47" cy="53" r="29" fill="${ink}"/>
- <circle cx="45" cy="50" r="16" fill="${paper}"/>
- <g transform="rotate(-23 45 50)"><ellipse cx="45" cy="45" rx="4.2" ry="4"/><ellipse cx="45" cy="54" rx="5.5" ry="5"/></g>
- <path stroke="${paper}" d="M26 44q2-6 8-9" stroke-width="2.5"/></g>
- <circle cx="83" cy="65" r="17" fill="${paper}"/><path d="M70 54Q71 77 94 78Q101 72 100 64Q86 64 84 48Q77 47 70 54Z" fill="${red}"/>
- ${star(87,34,.55)}`)
+ <g transform="rotate(-15 50 54)">
+   <rect x="8" y="28" width="79" height="44" rx="5" fill="${yellow}"/>
+   <path d="M16 39h63M16 46h20" stroke-width="2"/>
+ </g>
+ <g transform="rotate(7 56 60)">
+   <rect x="15" y="37" width="82" height="45" rx="5" fill="${mint}"/>
+   <path d="M29 44Q29 51 22 51V68Q29 68 29 75H83Q83 68 90 68V51Q83 51 83 44Z" stroke-width="2" fill="#bdebd0"/>
+   <circle cx="56" cy="59.5" r="15.5" fill="${paper}" stroke-width="2.4"/>
+   ${tinyHeart(56,60,.69)}
+   <path d="M29 60h5m44 0h5"/>
+ </g>
+ <path d="M19 27l16-12 13 6L73 9" stroke-width="3.8"/>
+ <path fill="${yellow}" d="m82 3 4 10 11 1-9 7 3 10-10-6-10 5 3-10-8-7 11-1Z"/>`)
 ];

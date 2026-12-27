@@ -156,3 +156,28 @@ button:active,.solid:active,.coupon:active{transform:scale(.97)}
  .coupon:has(.unwrapped)>.pic{animation:popGift .4s ease-out}
 }
 @media(max-height:700px){.progress{min-height:34px}.progress span{font-size:1.45rem}#collection{gap:10px}}
+
+/* One permanent gift sits beside three redeemable coupon types. */
+.art-ticket{grid-template-columns:27% 50% 23%}
+.art-ticket:before,.art-ticket:after{left:77%}
+.art-ticket .stub{font:700 clamp(min(1rem,7cqw),5.5cqw,1.55rem) Pop;letter-spacing:-.065em}
+.art-ticket .copy strong{font-size:clamp(min(1.05rem,6.6cqw),4.78cqw,1.5rem)}
+.art-ticket .copy{padding-inline:2.1cqw 1.3cqw}
+.art-ticket .copy span{font-size:clamp(.875rem,3.6cqw,1rem)}
+.art-ticket.started .copy{padding-left:3.6cqw}
+.art-ticket.started .copy,.art-ticket.started .stub{clip-path:inset(11.5% 0)}
+.art-ticket.started .stub{height:100%}
+.funding-card{background:var(--ink);padding-top:46px}
+.funding-card>svg{width:100%;display:block;height:auto;overflow:hidden}
+.funding-card text[font-family="Poppins"]{font-family:Pop,sans-serif}
+.funding-card text[font-family="Caveat"]{font-family:Hand,cursive}
+.funding-card text[font-family="DM Sans"]{font-family:DM,sans-serif}
+dialog:has(.funding-card){background:var(--ink)}
+dialog:has(.funding-card) #close{top:4px;right:10px;background:transparent;color:var(--paper)}
+dialog:has(.funding-card) #close:focus-visible{outline-color:var(--paper)}
+@keyframes chartLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes inkStamp{0%{opacity:0;transform:scale(1.65)}70%{opacity:1;transform:scale(.91)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .funding-card.first-view .growth{stroke-dasharray:1;animation:chartLine .4s .18s ease-out both}
+ .funding-card.first-view .funded{animation:inkStamp .31s .56s ease-out both}
+}

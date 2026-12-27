@@ -2,18 +2,13 @@ const vouchers=[
  {name:"The Wave",caption:"A surf session in Bristol",qty:1,unit:"session",tint:"#bfe6ed",detail:"Maybe you can become as cool as me if you try hard enough, maybe I will just show you up instead."},
  {name:"Sex shop trip",caption:"Just the two of us",qty:1,unit:"trip",tint:"#ffcbc8",detail:"Because you’re my good girl, I wanted us to experience this together and get something that we would both enjoy."},
  {name:"A night in the van",caption:"Whenever you fancy",qty:3,unit:"night",tint:"#ffe099",detail:"I know you have a van, but this allows you full use of my van (with me). p.s. I am normally a lot better at organising these things than I have been for our first nights away."},
- {name:"A game of pool",caption:"You break. I’ll try to win.",qty:3,unit:"game",tint:"#bce7d0",detail:"Molly my pool prodigy, here are 3 coupons you can use for expert tutelage on your journey to becoming my World Champion."}
+ {kind:'art-gift',name:'Molly Wild Industries™',caption:'Your first round of funding',tint:'#bce7d0'}
 ];
 const $=s=>document.querySelector(s);
-const key='christmas-for-molly-26-v1',modal=$('dialog'),front=$('#front'),book=$('#collection'),warning=$('#warning');
+const key=progress.countsKey,modal=$('dialog'),front=$('#front'),book=$('#collection'),warning=$('#warning');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let counts=vouchers.map(v=>v.qty),active=-1,turning=false;
-function load(){
- try{
-  const a=JSON.parse(localStorage.getItem(key));
-  counts=vouchers.map((v,i)=>Number.isInteger(a?.[i])&&a[i]>=0&&a[i]<=v.qty ? a[i]:v.qty);
- }catch{warning.hidden=false}
-}
+let counts=[],active=-1,animateGift=true,turning=false;
+function load(){counts=progress.counts(vouchers,warning)}
 const check='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 6 10-12"/></svg>';
 vouchers.forEach((v,i)=>{
  const el=document.createElement('button');
@@ -22,15 +17,18 @@ vouchers.forEach((v,i)=>{
  el.style.setProperty('--tint',v.tint);
  el.style.setProperty('--i',i);
  el.innerHTML=`<span class="pic">${art[i]}</span><span class="copy"><strong>${v.name}</strong><span>${v.caption}</span></span><span class="stub"></span>`;
+ if(v.kind==='art-gift'){
+   el.classList.add('art-ticket');
+   el.querySelector('strong').innerHTML='Molly Wild<br>Industries™';
+   el.querySelector('.stub').textContent=artAmount;
+ }
  el.onclick=e=>{if(surprises.handleClick(i,e))return;active=i;render();modal.showModal();modal.scrollTop=0};
  $('#stack').append(el);
 });
 load();
-const surprises=setupSurprises({book,vouchers,counts,warning,reduced});
+const surprises=setupSurprises({book,vouchers,counts,warning,reduced,onWrap:()=>{animateGift=true}});
 function update(){
- const n=counts.reduce((a,b)=>a+b,0);
- const balance=n===8?'Eight dates. You pick when.':n===0?'All eight used. Time for another book?':n===1?'One last coupon to use together.':n+' of 8 left to use together.';
- surprises.update(balance);
+ surprises.update(progress.summary(vouchers,counts));
  counts.forEach((c,i)=>{
   const el=$('#stack').children[i];
   el.classList.toggle('used',!c);
@@ -39,6 +37,11 @@ function update(){
 }
 function render(action=''){
  const n=counts[active],v=vouchers[active];
+ if(v.kind==='art-gift'){
+   $('#detail').innerHTML=`<div class="funding-card ${animateGift?'first-view':''}"><h2 id="heading" class="sr">Molly Wild Industries™</h2>${fundingCard()}</div>`;
+   animateGift=false;
+   return;
+ }
  const msg=action==='use'?'Redeemed!':action==='undo'?'Restored!':'';
  modal.style.setProperty('--tint',v.tint);
  $('#detail').innerHTML=`<div class="banner"><div class="pic">${art[active]}</div>${msg?'<div class="stamped"><span>'+msg+'</span></div>':''}</div>
@@ -54,10 +57,11 @@ function render(action=''){
  if($('.undo'))$('.undo').onclick=()=>change(1);
 }
 function change(delta){
+ if(active<0||vouchers[active].kind==='art-gift')return;
  const n=counts[active]+delta;
  if(n<0||n>vouchers[active].qty)return;
  counts[active]=n;
- try{localStorage.setItem(key,JSON.stringify(counts))}catch{warning.hidden=false}
+ progress.put(key,counts,warning);
  update();render(delta===1?'undo':'use');
  $('#redeem').focus({preventScroll:true});
 }
@@ -70,6 +74,7 @@ $('#letter').onclick=()=>{
  <p>Merry Christmas, beautiful.</p><div class="sign">Love, Curt x</div></div>`;
  modal.showModal();modal.scrollTop=0;
 };
+modal.addEventListener('close',()=>{if(!modal.open){active=-1;$('#detail').replaceChildren()}});
 $('#close').onclick=()=>modal.close();
 modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
@@ -102,5 +107,5 @@ async function turn(opening){
 $('#open').onclick=()=>turn(true);
 $('#back').onclick=()=>turn(false);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&!book.hidden&&!turning)turn(false)});
-window.addEventListener('storage',e=>{if(e.key===key||!e.key){load();update();if(modal.open&&active>=0)render()}});
+window.addEventListener('storage',e=>{if(e.key===key||!e.key){load();update();if(modal.open&&active>=0&&vouchers[active].kind!=='art-gift')render()}});
 update();
